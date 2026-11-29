@@ -1,4 +1,4 @@
-namespace BillingMcpServer.Tools;
+namespace McpServerDemo.Tools;
 
 public sealed record MonthlyTotal(DateOnly Month, decimal Total);
 

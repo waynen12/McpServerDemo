@@ -1,9 +1,9 @@
 using System.ComponentModel;
-using BillingMcpServer.Data;
-using BillingMcpServer.Domain;
+using McpServerDemo.Data;
+using McpServerDemo.Domain;
 using ModelContextProtocol.Server;
 
-namespace BillingMcpServer.Tools;
+namespace McpServerDemo.Tools;
 
 [McpServerToolType]
 public static class BillingTools

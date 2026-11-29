@@ -1,4 +1,4 @@
-namespace BillingMcpServer.Domain;
+namespace McpServerDemo.Domain;
 
 public abstract record BillLineItem(decimal Cost);
 

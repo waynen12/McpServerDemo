@@ -21,7 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\BillingMcpServer\BillingMcpServer.csproj" />
+    <ProjectReference Include="..\..\src\McpServerDemo\McpServerDemo.csproj" />
   </ItemGroup>
 
 </Project>

@@ -1,4 +1,4 @@
-namespace BillingMcpServer.Tools;
+namespace McpServerDemo.Tools;
 
 /// <summary>Result of comparing the <c>Current Bill</c> to its previous <c>x</c> bills.</summary>
 public sealed record BillComparisonResult(

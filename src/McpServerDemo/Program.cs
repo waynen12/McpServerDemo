@@ -1,7 +1,7 @@
 using System.Text.Json;
 using System.Text.Json.Nodes;
-using BillingMcpServer.Data;
-using BillingMcpServer.ToolMetadata;
+using McpServerDemo.Data;
+using McpServerDemo.ToolMetadata;
 using ModelContextProtocol.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);

@@ -1,7 +1,7 @@
 using System.Reflection;
 using System.Text.Json;
 
-namespace BillingMcpServer.ToolMetadata;
+namespace McpServerDemo.ToolMetadata;
 
 /// <summary>
 /// Real tool descriptions, loaded once from an embedded JSON resource separate from the billing
@@ -11,7 +11,7 @@ namespace BillingMcpServer.ToolMetadata;
 /// </summary>
 public sealed class ToolMetadataRepository
 {
-    private const string ResourceName = "BillingMcpServer.ToolMetadata.tool-metadata.json";
+    private const string ResourceName = "McpServerDemo.ToolMetadata.tool-metadata.json";
 
     private readonly Dictionary<string, string> _descriptionsByToolName;
     private readonly Dictionary<string, Dictionary<string, string>> _parameterDescriptionsByToolName;

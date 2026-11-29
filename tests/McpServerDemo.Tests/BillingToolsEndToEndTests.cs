@@ -1,10 +1,10 @@
 using System.Text.Json;
-using BillingMcpServer.Domain;
-using BillingMcpServer.Tools;
+using McpServerDemo.Domain;
+using McpServerDemo.Tools;
 using Microsoft.AspNetCore.Mvc.Testing;
 using ModelContextProtocol.Client;
 
-namespace BillingMcpServer.Tests;
+namespace McpServerDemo.Tests;
 
 public sealed class BillingToolsEndToEndTests : IAsyncDisposable
 {

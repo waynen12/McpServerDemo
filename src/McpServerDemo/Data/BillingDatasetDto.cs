@@ -1,6 +1,6 @@
 using System.Text.Json.Serialization;
 
-namespace BillingMcpServer.Data;
+namespace McpServerDemo.Data;
 
 internal sealed record BillingDatasetDto(CustomerDto Customer, List<BillDto> Bills);
 

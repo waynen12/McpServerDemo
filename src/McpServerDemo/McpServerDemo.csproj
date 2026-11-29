@@ -12,10 +12,10 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Data\billing-data.json">
-      <LogicalName>BillingMcpServer.Data.billing-data.json</LogicalName>
+      <LogicalName>McpServerDemo.Data.billing-data.json</LogicalName>
     </EmbeddedResource>
     <EmbeddedResource Include="ToolMetadata\tool-metadata.json">
-      <LogicalName>BillingMcpServer.ToolMetadata.tool-metadata.json</LogicalName>
+      <LogicalName>McpServerDemo.ToolMetadata.tool-metadata.json</LogicalName>
     </EmbeddedResource>
   </ItemGroup>
 

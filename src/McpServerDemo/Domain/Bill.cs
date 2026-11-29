@@ -1,4 +1,4 @@
-namespace BillingMcpServer.Domain;
+namespace McpServerDemo.Domain;
 
 /// <summary>One monthly billing statement. <paramref name="Month"/> is the first day of the billing month.</summary>
 public sealed record Bill(DateOnly Month, decimal Total, IReadOnlyList<BillLineItem> LineItems)

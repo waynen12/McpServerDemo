@@ -1,8 +1,8 @@
 using System.Reflection;
 using System.Text.Json;
-using BillingMcpServer.Domain;
+using McpServerDemo.Domain;
 
-namespace BillingMcpServer.Data;
+namespace McpServerDemo.Data;
 
 /// <summary>
 /// In-memory billing dataset, loaded once from an embedded JSON resource. Register as a singleton
@@ -10,7 +10,7 @@ namespace BillingMcpServer.Data;
 /// </summary>
 public sealed class BillingRepository
 {
-    private const string ResourceName = "BillingMcpServer.Data.billing-data.json";
+    private const string ResourceName = "McpServerDemo.Data.billing-data.json";
 
     public Customer Customer { get; }
 
