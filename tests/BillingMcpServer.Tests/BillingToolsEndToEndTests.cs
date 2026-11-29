@@ -224,6 +224,54 @@ public sealed class BillingToolsEndToEndTests : IAsyncDisposable
     }
 
     [Fact]
+    public async Task ToolsCall_CompareWithZeroX_ClampsUpToOneAndNotesIt()
+    {
+        var client = await _client.Value;
+
+        var result = await client.CallToolAsync(
+            CompareToolName,
+            new Dictionary<string, object?> { ["x"] = 0 });
+
+        Assert.NotEqual(true, result.IsError);
+        Assert.NotNull(result.StructuredContent);
+        var comparison = JsonSerializer.Deserialize<BillComparisonResult>(
+            result.StructuredContent.Value.GetRawText(),
+            new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+
+        Assert.NotNull(comparison);
+        Assert.Equal(138.49m, comparison!.CurrentBillTotal);
+        Assert.Equal(
+            new[] { new PriorBillTotal(new DateOnly(2026, 10, 1), 107.73m) },
+            comparison.PriorBillTotals);
+        Assert.True(comparison.WasClamped);
+        Assert.NotNull(comparison.ClampNote);
+    }
+
+    [Fact]
+    public async Task ToolsCall_CompareWithNegativeX_ClampsUpToOneAndNotesIt()
+    {
+        var client = await _client.Value;
+
+        var result = await client.CallToolAsync(
+            CompareToolName,
+            new Dictionary<string, object?> { ["x"] = -5 });
+
+        Assert.NotEqual(true, result.IsError);
+        Assert.NotNull(result.StructuredContent);
+        var comparison = JsonSerializer.Deserialize<BillComparisonResult>(
+            result.StructuredContent.Value.GetRawText(),
+            new JsonSerializerOptions { PropertyNameCaseInsensitive = true });
+
+        Assert.NotNull(comparison);
+        Assert.Equal(138.49m, comparison!.CurrentBillTotal);
+        Assert.Equal(
+            new[] { new PriorBillTotal(new DateOnly(2026, 10, 1), 107.73m) },
+            comparison.PriorBillTotals);
+        Assert.True(comparison.WasClamped);
+        Assert.NotNull(comparison.ClampNote);
+    }
+
+    [Fact]
     public async Task ToolsList_ProjectTool_ReturnsJsonSourcedDescriptionAndXParameterDescription()
     {
         var client = await _client.Value;

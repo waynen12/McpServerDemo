@@ -34,8 +34,8 @@ public static class BillingTools
             .OrderByDescending(bill => bill.Month)
             .ToList();
 
-        var wasClamped = x > priorBillsAvailable.Count;
-        var effectiveX = wasClamped ? priorBillsAvailable.Count : x;
+        var effectiveX = Math.Clamp(x, 1, priorBillsAvailable.Count);
+        var wasClamped = effectiveX != x;
 
         var priorBillTotals = priorBillsAvailable
             .Take(effectiveX)
@@ -47,6 +47,14 @@ public static class BillingTools
         var deltaAbsolute = currentBill.Total - averagePriorTotal;
         var deltaPercentage = deltaAbsolute / averagePriorTotal * 100;
 
+        string? clampNote = null;
+        if (wasClamped)
+        {
+            clampNote = x > priorBillsAvailable.Count
+                ? $"Requested comparison against {x} prior bills, but only {priorBillsAvailable.Count} are available; used all {priorBillsAvailable.Count}."
+                : $"Requested comparison against {x} prior bills, but at least 1 is required; used 1.";
+        }
+
         return new BillComparisonResult(
             CurrentBillTotal: currentBill.Total,
             PriorBillTotals: priorBillTotals,
@@ -54,9 +62,7 @@ public static class BillingTools
             DeltaAbsolute: Math.Round(deltaAbsolute, 2, MidpointRounding.AwayFromZero),
             DeltaPercentage: Math.Round(deltaPercentage, 2, MidpointRounding.AwayFromZero),
             WasClamped: wasClamped,
-            ClampNote: wasClamped
-                ? $"Requested comparison against {x} prior bills, but only {priorBillsAvailable.Count} are available; used all {priorBillsAvailable.Count}."
-                : null);
+            ClampNote: clampNote);
     }
 
     [McpServerTool(Name = "project_next_x_months", UseStructuredContent = true)]
