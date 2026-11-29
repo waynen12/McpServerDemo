@@ -84,7 +84,8 @@ public static class BillingTools
             .Select(offset =>
             {
                 var monthIndex = historicalBills.Count - 1 + offset;
-                var projectedTotal = Math.Round((decimal)(intercept + slope * monthIndex), 2);
+                var projectedTotal = Math.Round(
+                    (decimal)(intercept + slope * monthIndex), 2, MidpointRounding.AwayFromZero);
                 return new MonthlyTotal(lastHistoricalMonth.AddMonths(offset), projectedTotal);
             })
             .ToList();
