@@ -3,6 +3,20 @@
     {
       "name": "most_expensive_call_this_month",
       "description": "Find the single costliest phone call on the customer's current bill. Returns when the call happened, which company line placed it, the number dialled, how long it lasted, and what it cost -- useful for investigating an unexpected charge."
+    },
+    {
+      "name": "compare_current_bill_to_last_x_bills",
+      "description": "Compare the customer's current bill total against the grand totals of however many prior bills you specify, so you can tell whether spending is trending up or down. Returns the current total, each requested prior month's total individually, and the delta (absolute and percentage) against the average of those prior totals. If you ask for more history than exists, it uses everything available and says so.",
+      "parameters": {
+        "x": "How many of the most recent prior bills to compare the current bill against. Defaults to 3 when omitted. If this exceeds the available prior history, all available prior bills are used instead and the response notes that it clamped."
+      }
+    },
+    {
+      "name": "project_next_x_months",
+      "description": "Project likely billing totals for the next several months, based on a linear-regression trend fitted over the customer's trailing 6 months of actual bills. Returns both the historical months the trend is based on and the projected future months, so you can sanity-check the projection rather than trust an opaque number.",
+      "parameters": {
+        "x": "How many future months to project, starting the month after the most recent actual bill. Defaults to 3 when omitted; capped at 6 regardless of what's requested, since the trend is only fitted over 6 months of history."
+      }
     }
   ]
 }
