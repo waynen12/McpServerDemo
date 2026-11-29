@@ -1,0 +1,8 @@
+{
+  "tools": [
+    {
+      "name": "most_expensive_call_this_month",
+      "description": "Find the single costliest phone call on the customer's current bill. Returns when the call happened, which company line placed it, the number dialled, how long it lasted, and what it cost -- useful for investigating an unexpected charge."
+    }
+  ]
+}
